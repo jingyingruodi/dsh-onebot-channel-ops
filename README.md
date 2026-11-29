@@ -55,7 +55,7 @@ a53692f 时期的主要能力（快照里有完整说明）：
 
 ```bash
 npm pack
-dsh plugin --profile web add ./dsh-onebot-channel-0.21.22.tgz
+dsh plugin --profile web add ./dsh-onebot-channel-0.21.23.tgz
 ```
 
 DSH 要求：
@@ -84,6 +84,10 @@ curl -X POST http://127.0.0.1:39273/send \
   -H "Content-Type: application/json" \
   -d '{"text":"内容","user_id":"对方QQ号"}'
 ```
+
+## 出站白名单
+
+`messageReviewWhitelist` 同时作为准出白名单：私聊目标命中 `user:<QQ>` 或 ownerUin 时，本机路径/凭据内容审计跳过；群聊目标无论是否在白名单都始终审计；`qzone` 说说始终审计。`qq_send_forward` 的合并转发正文也接入审计。
 
 ## 安全边界
 
