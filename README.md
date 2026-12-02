@@ -35,11 +35,12 @@ a53692f 时期的主要能力（快照里有完整说明）：
 
 - QQ 私聊 / 群聊经 OneBot 11 接入 DeepSeek Harness；
 - 一个 peer 一个 writer，多个 reader 只读观察；
-- 接收模式 `wake / ambient / backlog / muted / off`；
+- 接收模式 `wake / ambient / backlog / muted / off`；同一 writer 会话下的多个 ambient 群在最早到期时合并为一次唤醒，正文按群分段；被合并群的 CD 会一起重置（可能提前于自身 CD），合并总量超过 `ambientPendingMaxChars` 时退回逐群；
 - 外部消息准入审查：逐条审查、失败 hold、隔离区、owner 白名单、图片审查；
 - 定时接收模式：周几 + `HH:MM`，支持 set / restore、记录变更前状态、停机补恢复；
 - 设置页「QQ 桥接」：绑定、读者、定时、审查隔离、节奏与高级配置；
-- `qq_send`、`qq_read`、`qq_schedule`、折叠转发、表情、戳一戳等工具。
+- `qq_send`、`qq_read`、`qq_schedule`、折叠转发、表情、戳一戳等工具；
+- 入站去重：WS 单连接、按 `messageId` 投递幂等、并发审查单飞，避免同一条消息重复唤醒/重复投递。
 - 当前群消息引用其他消息时，会读取引用预览；找不到时明确提示“可能是 QQ 未登录/OneBot 断线期间的消息”。
 
 ## 前置条件
@@ -55,7 +56,7 @@ a53692f 时期的主要能力（快照里有完整说明）：
 
 ```bash
 npm pack
-dsh plugin --profile web add ./dsh-onebot-channel-0.21.23.tgz
+dsh plugin --profile web add ./dsh-onebot-channel-0.21.24.tgz
 ```
 
 DSH 要求：
