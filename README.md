@@ -18,6 +18,7 @@ a53692f 时期的主要能力（快照里有完整说明）：
 - `qq_send`、`qq_emoji_search`、`qq_msg_history`、`qq_collect_face`、`qq_face_preview`、`qq_qzone_post`、`qq_wait`、`qq_pass`、`qq_close`、`qq_remember` 等工具；
 - 沉默权（等 / 划走 / 收摊）、@ 人、引用回复、分条发送；
 - 消息历史图片、收藏表情、QQ 空间说说；
+- 发送本地图片（`qq_send` 的 `images`）与另存收到的图片（`qq_save_image`），路径按当前 DSH session 的沙箱权限限制；
 - 关系记忆、主动搭话、上线补历史；
 - OneBot 协议端配置与安全边界。
 
@@ -39,7 +40,7 @@ a53692f 时期的主要能力（快照里有完整说明）：
 - 外部消息准入审查：逐条审查、失败 hold、隔离区、owner 白名单、图片审查；拦截级别可调（suspect 疑似也拦 / block 仅确信拦）；多图投递时每张图前带 `[图片#n｜来源]` 标签；
 - 定时接收模式：周几 + `HH:MM`，支持 set / restore、记录变更前状态、停机补恢复；
 - 设置页「QQ 桥接」：绑定、读者、定时、审查隔离、节奏与高级配置；
-- 已注册 15 个工具：`qq_send`、`qq_read`、`qq_mute` / `qq_unmute`（改接收模式，不是禁言群成员）、`qq_schedule`、`qq_send_forward` / `qq_forward_read`、`qq_emoji_search`、`qq_face_preview`、`qq_collect_face`、`qq_poke`、`qq_wait` / `qq_pass` / `qq_close`、`qq_qzone_post`；完整参数见工具描述或设置页；
+- 已注册 16 个工具：`qq_send`、`qq_save_image`、`qq_read`、`qq_mute` / `qq_unmute`（改接收模式，不是禁言群成员）、`qq_schedule`、`qq_send_forward` / `qq_forward_read`、`qq_emoji_search`、`qq_face_preview`、`qq_collect_face`、`qq_poke`、`qq_wait` / `qq_pass` / `qq_close`、`qq_qzone_post`；完整参数见工具描述或设置页；
 - 入站去重：WS 单连接、按 `messageId` 投递幂等、并发审查单飞，避免同一条消息重复唤醒/重复投递。
 - 当前群消息引用其他消息时，会读取引用预览；找不到时明确提示“可能是 QQ 未登录/OneBot 断线期间的消息”。
 
@@ -56,7 +57,7 @@ a53692f 时期的主要能力（快照里有完整说明）：
 
 ```bash
 npm pack
-dsh plugin --profile web add ./dsh-onebot-channel-0.21.30.tgz
+dsh plugin --profile web add ./dsh-onebot-channel-0.21.31.tgz
 ```
 
 DSH 要求：
