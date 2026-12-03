@@ -35,7 +35,7 @@ a53692f 时期的主要能力（快照里有完整说明）：
 
 - QQ 私聊 / 群聊经 OneBot 11 接入 DeepSeek Harness；
 - 一个 peer 一个 writer，多个 reader 只读观察；
-- 接收模式 `wake / ambient / backlog / muted / off`（**`ambient` 仅 writer 可用**；reader 只有 `wake / backlog / muted / off`）；同一 writer 会话下的多个 ambient 群在最早到期时合并为一次唤醒，正文按群分段；群聊连发的首条非 @ 消息会先等 `mergeWindowMs` 合并窗口；被合并群的 CD 会一起重置（可能提前于自身 CD），合并总量超过 `ambientPendingMaxChars` 时退回逐群；
+- 接收模式 `wake / ambient / backlog / muted / off`（**`ambient` 仅 writer 可用**；reader 只有 `wake / backlog / muted / off`）；`backlog/muted` 的群会收全部消息（不受 `groupOnlyWhenAt` 限制），否则普通群聊积压不到；同一 writer 会话下的多个 ambient 群在最早到期时合并为一次唤醒，正文按群分段；群聊连发的首条非 @ 消息会先等 `mergeWindowMs` 合并窗口；被合并群的 CD 会一起重置（可能提前于自身 CD），合并总量超过 `ambientPendingMaxChars` 时退回逐群；
 - 外部消息准入审查：逐条审查、失败 hold、隔离区、owner 白名单、图片审查；拦截级别可调（suspect 疑似也拦 / block 仅确信拦）；
 - 定时接收模式：周几 + `HH:MM`，支持 set / restore、记录变更前状态、停机补恢复；
 - 设置页「QQ 桥接」：绑定、读者、定时、审查隔离、节奏与高级配置；
@@ -56,7 +56,7 @@ a53692f 时期的主要能力（快照里有完整说明）：
 
 ```bash
 npm pack
-dsh plugin --profile web add ./dsh-onebot-channel-0.21.27.tgz
+dsh plugin --profile web add ./dsh-onebot-channel-0.21.28.tgz
 ```
 
 DSH 要求：
