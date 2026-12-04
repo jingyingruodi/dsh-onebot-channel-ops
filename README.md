@@ -40,8 +40,9 @@ a53692f 时期的主要能力（快照里有完整说明）：
 - 外部消息准入审查：逐条审查、失败 hold、隔离区、owner 白名单、图片审查；拦截级别可调（suspect 疑似也拦 / block 仅确信拦）；多图投递时每张图前带 `[图片#n｜来源]` 标签；
 - 定时接收模式：周几 + `HH:MM`，支持 set / restore、记录变更前状态、停机补恢复；
 - 设置页「QQ 桥接」：绑定、读者、定时、审查隔离、节奏与高级配置；
-- 已注册 16 个工具：`qq_send`、`qq_save_image`、`qq_read`、`qq_mute` / `qq_unmute`（改接收模式，不是禁言群成员）、`qq_schedule`、`qq_send_forward` / `qq_forward_read`、`qq_emoji_search`、`qq_face_preview`、`qq_collect_face`、`qq_poke`、`qq_wait` / `qq_pass` / `qq_close`、`qq_qzone_post`；完整参数见工具描述或设置页；
+- 已注册 17 个工具：`qq_send`、`qq_save_image`、`qq_msg_history`、`qq_read`、`qq_mute` / `qq_unmute`（改接收模式，不是禁言群成员）、`qq_schedule`、`qq_send_forward` / `qq_forward_read`、`qq_emoji_search`、`qq_face_preview`、`qq_collect_face`、`qq_poke`、`qq_wait` / `qq_pass` / `qq_close`、`qq_qzone_post`；完整参数见工具描述或设置页；
 - 入站去重：WS 单连接、按 `messageId` 投递幂等、并发审查单飞，避免同一条消息重复唤醒/重复投递。
+- `qq_msg_history` 已恢复注册并接入准入审查：未审过的历史内容走 reviewer，已审过/owner/白名单跳过；持久决策只存正文/图片哈希、消息元数据与结论，不存原文。
 - 当前群消息引用其他消息时，会读取引用预览；找不到时明确提示“可能是 QQ 未登录/OneBot 断线期间的消息”。
 
 ## 前置条件
@@ -57,7 +58,7 @@ a53692f 时期的主要能力（快照里有完整说明）：
 
 ```bash
 npm pack
-dsh plugin --profile web add ./dsh-onebot-channel-0.21.33.tgz
+dsh plugin --profile web add ./dsh-onebot-channel-0.21.34.tgz
 ```
 
 DSH 要求：
