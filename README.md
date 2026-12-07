@@ -38,7 +38,7 @@ a53692f 时期的主要能力（快照里有完整说明）：
 - 一个 peer 一个 writer，多个 reader 只读观察；
 - 接收模式 `wake / ambient / backlog / muted / off`（**`ambient` 仅 writer 可用**；reader 只有 `wake / backlog / muted / off`）；`backlog/muted` 的群会收全部消息（不受 `groupOnlyWhenAt` 限制），否则普通群聊积压不到；积压只存当前消息，不再携带入队时的群上下文，注入时只显示消息本身；超出上限的条数会在 `qq_read`/注入头显示丢弃计数；同一 writer 会话下的多个 ambient 群在最早到期时合并为一次唤醒，正文按群分段；群聊连发的首条非 @ 消息会先等 `mergeWindowMs` 合并窗口；被合并群的 CD 会一起重置（可能提前于自身 CD），合并总量超过 `ambientPendingMaxChars` 时退回逐群；
 - 外部消息准入审查：逐条审查、失败 hold、隔离区、owner 白名单、图片审查；拦截级别可调（suspect 疑似也拦 / block 仅确信拦）；多图投递时每张图前带 `[图片#n｜来源]` 标签；
-- 定时接收模式：周几 + `HH:MM`，支持 set / restore、记录变更前状态、停机补恢复；
+- 定时接收模式：周几 + `HH:MM`，支持 set / restore、记录变更前状态、停机补恢复；restore/reconcile 切回 wake/ambient 时会主动投递该 writer target 的积压（B-18）。
 - 设置页「QQ 桥接」：绑定、读者、定时、审查隔离、节奏与高级配置；
 - 已注册 17 个工具：`qq_send`、`qq_save_image`、`qq_msg_history`、`qq_read`、`qq_mute` / `qq_unmute`（改接收模式，不是禁言群成员）、`qq_schedule`、`qq_send_forward` / `qq_forward_read`、`qq_emoji_search`、`qq_face_preview`、`qq_collect_face`、`qq_poke`、`qq_wait` / `qq_pass` / `qq_close`、`qq_qzone_post`；完整参数见工具描述或设置页；
 - 入站去重：WS 单连接、按 `messageId` 投递幂等、并发审查单飞，避免同一条消息重复唤醒/重复投递。
@@ -58,7 +58,7 @@ a53692f 时期的主要能力（快照里有完整说明）：
 
 ```bash
 npm pack
-dsh plugin --profile web add ./dsh-onebot-channel-0.21.34.tgz
+dsh plugin --profile web add ./dsh-onebot-channel-0.21.35.tgz
 ```
 
 DSH 要求：
